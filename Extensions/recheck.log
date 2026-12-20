@@ -1,0 +1,362 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Cover OK (1.67s)
+Parts OK (6.21s)
+Unique OK (1.58s)
+'Third.assembled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ assembled._native.native_decide.ax_1_2,
+ noRingOutside._native.native_decide.ax_1_1,
+ testCenter._native.native_decide.ax_1_1,
+ testOutside._native.native_decide.ax_1_1]
+Lift OK (2.51s)
+Global OK (1.45s)
+'Third.unique9216' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ assembled._native.native_decide.ax_1_2,
+ boundK._native.native_decide.ax_1_1,
+ hitK._native.native_decide.ax_1_1,
+ noRingOutside._native.native_decide.ax_1_1,
+ pattern_ok._native.native_decide.ax_1_1,
+ shape._native.native_decide.ax_1_1,
+ testCenter._native.native_decide.ax_1_1,
+ testOutside._native.native_decide.ax_1_1,
+ tipsK._native.native_decide.ax_1_1]
+Product OK (4.19s)
+BaseGrid OK (20.45s)
+Inside OK (1.91s)
+Critical OK (1.87s)
+Sparse OK (1.50s)
+Moves OK (2.31s)
+Change OK (1.95s)
+Result OK (1.53s)
+'Third.counterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Hsize._native.native_decide.ax_1_1,
+ assembled._native.native_decide.ax_1_2,
+ boundK._native.native_decide.ax_1_1,
+ bulkShape._native.native_decide.ax_1_1,
+ coarseLatin._native.native_decide.ax_1_1,
+ h1._native.native_decide.ax_1_1,
+ hitK._native.native_decide.ax_1_1,
+ hk._native.native_decide.ax_1_1,
+ holesND._native.native_decide.ax_1_1,
+ mapPieces._native.native_decide.ax_1_1,
+ mapPieces._native.native_decide.ax_1_3,
+ moves._native.native_decide.ax_1_1,
+ noRingOutside._native.native_decide.ax_1_1,
+ outerGood._native.native_decide.ax_1_1,
+ outerLength._native.native_decide.ax_1_1,
+ pattern_ok._native.native_decide.ax_1_1,
+ pieceND._native.native_decide.ax_1_1,
+ shape._native.native_decide.ax_1_1,
+ smallTiles._native.native_decide.ax_1_1,
+ targetProduct._native.native_decide.ax_1_1,
+ testCenter._native.native_decide.ax_1_1,
+ testOutside._native.native_decide.ax_1_1,
+ tileLatin._native.native_decide.ax_1_1,
+ tipsK._native.native_decide.ax_1_1]
+Standard OK (4.86s)
+Main OK (1.16s)
+structure Third.Square (n : Nat) (S : T → Prop) : Prop
+number of parameters: 2
+fields:
+  Third.Square.bounds : ∀ (x y z : Nat), S (x, y, z) → x < n ∧ y < n ∧ z < n
+  Third.Square.cells : ∀ (x y : Nat), x < n → y < n → ∃ z, S (x, y, z) ∧ ∀ (w : Nat), S (x, y, w) → w = z
+  Third.Square.rows : ∀ (x z : Nat), x < n → z < n → ∃ y, S (x, y, z) ∧ ∀ (w : Nat), S (x, w, z) → w = y
+  Third.Square.cols : ∀ (y z : Nat), y < n → z < n → ∃ x, S (x, y, z) ∧ ∀ (w : Nat), S (w, y, z) → w = x
+constructor:
+  Third.Square.mk {n : Nat} {S : T → Prop} (bounds : ∀ (x y z : Nat), S (x, y, z) → x < n ∧ y < n ∧ z < n)
+    (cells : ∀ (x y : Nat), x < n → y < n → ∃ z, S (x, y, z) ∧ ∀ (w : Nat), S (x, y, w) → w = z)
+    (rows : ∀ (x z : Nat), x < n → z < n → ∃ y, S (x, y, z) ∧ ∀ (w : Nat), S (x, w, z) → w = y)
+    (cols : ∀ (y z : Nat), y < n → z < n → ∃ x, S (x, y, z) ∧ ∀ (w : Nat), S (w, y, z) → w = x) : Square n S
+theorem Third.beanMahmoodian : ∃ p,
+  p.Nodup ∧
+    84051968 ≤ p.length ∧
+      9216 ^ 2 < p.length + 96 ^ 3 ∧
+        ∃ S,
+          Square 9216 S ∧
+            (∀ (t : T), t ∈ p → S t) ∧
+              (∀ (R : T → Prop), Square 9216 R → (∀ (t : T), t ∈ p → R t) → S = R) ∧
+                ∀ (t : T), t ∈ p → ∃ R, Square 9216 R ∧ (∀ (u : T), u ∈ p → u ≠ t → R u) ∧ ¬R t :=
+Exists.casesOn lower fun p h =>
+  And.casesOn h fun h hsize =>
+    And.casesOn (ordinary h) fun nd right =>
+      Exists.casesOn right fun S h =>
+        And.casesOn h fun hs right =>
+          And.casesOn right fun he right =>
+            And.casesOn right fun hu hm =>
+              Exists.intro p
+                ⟨nd,
+                  ⟨hsize,
+                    ⟨Decidable.byContradiction fun a => beanMahmoodian._proof_1_1 p hsize a,
+                      Exists.intro S
+                        ⟨hs,
+                          ⟨he,
+                            ⟨hu, fun t ht =>
+                              Exists.casesOn (hm t ht) fun R h =>
+                                And.casesOn h fun hr right =>
+                                  And.casesOn right fun hp no =>
+                                    Exists.intro R
+                                      ⟨hr, ⟨fun u h ne => hp u ((List.mem_erase_of_ne ne).mpr h), no⟩⟩⟩⟩⟩⟩⟩⟩
+'Third.beanMahmoodian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Hsize._native.native_decide.ax_1_1,
+ assembled._native.native_decide.ax_1_2,
+ boundK._native.native_decide.ax_1_1,
+ bulkShape._native.native_decide.ax_1_1,
+ coarseLatin._native.native_decide.ax_1_1,
+ h1._native.native_decide.ax_1_1,
+ hitK._native.native_decide.ax_1_1,
+ hk._native.native_decide.ax_1_1,
+ holesND._native.native_decide.ax_1_1,
+ mapPieces._native.native_decide.ax_1_1,
+ mapPieces._native.native_decide.ax_1_3,
+ moves._native.native_decide.ax_1_1,
+ noRingOutside._native.native_decide.ax_1_1,
+ outerGood._native.native_decide.ax_1_1,
+ outerLength._native.native_decide.ax_1_1,
+ pattern_ok._native.native_decide.ax_1_1,
+ pieceND._native.native_decide.ax_1_1,
+ shape._native.native_decide.ax_1_1,
+ smallTiles._native.native_decide.ax_1_1,
+ targetProduct._native.native_decide.ax_1_1,
+ testCenter._native.native_decide.ax_1_1,
+ testOutside._native.native_decide.ax_1_1,
+ tileLatin._native.native_decide.ax_1_1,
+ tipsK._native.native_decide.ax_1_1]
+ConjectureTwo OK (1.40s)
+'Third.conjectureTwoFalse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Hsize._native.native_decide.ax_1_1,
+ assembled._native.native_decide.ax_1_2,
+ boundK._native.native_decide.ax_1_1,
+ bulkShape._native.native_decide.ax_1_1,
+ coarseLatin._native.native_decide.ax_1_1,
+ h1._native.native_decide.ax_1_1,
+ hitK._native.native_decide.ax_1_1,
+ hk._native.native_decide.ax_1_1,
+ holesND._native.native_decide.ax_1_1,
+ mapPieces._native.native_decide.ax_1_1,
+ mapPieces._native.native_decide.ax_1_3,
+ moves._native.native_decide.ax_1_1,
+ noRingOutside._native.native_decide.ax_1_1,
+ outerGood._native.native_decide.ax_1_1,
+ outerLength._native.native_decide.ax_1_1,
+ pattern_ok._native.native_decide.ax_1_1,
+ pieceND._native.native_decide.ax_1_1,
+ shape._native.native_decide.ax_1_1,
+ smallTiles._native.native_decide.ax_1_1,
+ targetProduct._native.native_decide.ax_1_1,
+ testCenter._native.native_decide.ax_1_1,
+ testOutside._native.native_decide.ax_1_1,
+ tileLatin._native.native_decide.ax_1_1,
+ tipsK._native.native_decide.ax_1_1]
+Mass OK (1.21s)
+Axes OK (1.20s)
+Heavy OK (1.22s)
+Concentrate OK (1.32s)
+Residual OK (1.67s)
+Select OK (1.34s)
+Escape OK (1.30s)
+Intersect OK (1.36s)
+Upper OK (1.36s)
+'Count.upper' depends on axioms: [propext, choice, Quot.sound]
+Offsets OK (2.71s)
+Panels OK (1.19s)
+Assembly OK (1.16s)
+Tiles OK (1.87s)
+Centers OK (12.14s)
+Layout OK (1.18s)
+Transport OK (2.61s)
+Placement OK (1.86s)
+MoveMany OK (1.21s)
+Protect OK (1.89s)
+Family OK (1.25s)
+Orders OK (1.46s)
+'Series.small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Series.checkTiles._native.native_decide.ax_1_1,
+ Series.littleOK._native.native_decide.ax_1_1,
+ Series.piecePlace._native.native_decide.ax_1_4,
+ Series.safeK._native.native_decide.ax_1_1,
+ Third.assembled._native.native_decide.ax_1_2,
+ Third.boundK._native.native_decide.ax_1_1,
+ Third.hitK._native.native_decide.ax_1_1,
+ Third.holesND._native.native_decide.ax_1_1,
+ Third.mapPieces._native.native_decide.ax_1_1,
+ Third.mapPieces._native.native_decide.ax_1_3,
+ Third.moves._native.native_decide.ax_1_1,
+ Third.noRingOutside._native.native_decide.ax_1_1,
+ Third.pattern_ok._native.native_decide.ax_1_1,
+ Third.pieceND._native.native_decide.ax_1_1,
+ Third.shape._native.native_decide.ax_1_1,
+ Third.testCenter._native.native_decide.ax_1_1,
+ Third.testOutside._native.native_decide.ax_1_1,
+ Third.tipsK._native.native_decide.ax_1_1]
+'Series.large' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Series.checkTiles._native.native_decide.ax_1_1,
+ Series.extendedOK._native.native_decide.ax_1_1,
+ Series.piecePlace._native.native_decide.ax_1_4,
+ Series.safeK._native.native_decide.ax_1_1,
+ Third.assembled._native.native_decide.ax_1_2,
+ Third.boundK._native.native_decide.ax_1_1,
+ Third.hitK._native.native_decide.ax_1_1,
+ Third.holesND._native.native_decide.ax_1_1,
+ Third.mapPieces._native.native_decide.ax_1_1,
+ Third.mapPieces._native.native_decide.ax_1_3,
+ Third.moves._native.native_decide.ax_1_1,
+ Third.noRingOutside._native.native_decide.ax_1_1,
+ Third.pattern_ok._native.native_decide.ax_1_1,
+ Third.pieceND._native.native_decide.ax_1_1,
+ Third.shape._native.native_decide.ax_1_1,
+ Third.testCenter._native.native_decide.ax_1_1,
+ Third.testOutside._native.native_decide.ax_1_1,
+ Third.tipsK._native.native_decide.ax_1_1]
+'Series.infiniteSeries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Series.baseOK._native.native_decide.ax_1_1,
+ Series.checkTiles._native.native_decide.ax_1_1,
+ Series.piecePlace._native.native_decide.ax_1_4,
+ Series.safeK._native.native_decide.ax_1_1,
+ Third.assembled._native.native_decide.ax_1_2,
+ Third.boundK._native.native_decide.ax_1_1,
+ Third.hitK._native.native_decide.ax_1_1,
+ Third.holesND._native.native_decide.ax_1_1,
+ Third.mapPieces._native.native_decide.ax_1_1,
+ Third.mapPieces._native.native_decide.ax_1_3,
+ Third.moves._native.native_decide.ax_1_1,
+ Third.noRingOutside._native.native_decide.ax_1_1,
+ Third.pattern_ok._native.native_decide.ax_1_1,
+ Third.pieceND._native.native_decide.ax_1_1,
+ Third.shape._native.native_decide.ax_1_1,
+ Third.testCenter._native.native_decide.ax_1_1,
+ Third.testOutside._native.native_decide.ax_1_1,
+ Third.tipsK._native.native_decide.ax_1_1]
+'Series.powerTwo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Series.baseOK._native.native_decide.ax_1_1,
+ Series.checkTiles._native.native_decide.ax_1_1,
+ Series.piecePlace._native.native_decide.ax_1_4,
+ Series.safeK._native.native_decide.ax_1_1,
+ Third.assembled._native.native_decide.ax_1_2,
+ Third.boundK._native.native_decide.ax_1_1,
+ Third.hitK._native.native_decide.ax_1_1,
+ Third.holesND._native.native_decide.ax_1_1,
+ Third.mapPieces._native.native_decide.ax_1_1,
+ Third.mapPieces._native.native_decide.ax_1_3,
+ Third.moves._native.native_decide.ax_1_1,
+ Third.noRingOutside._native.native_decide.ax_1_1,
+ Third.pattern_ok._native.native_decide.ax_1_1,
+ Third.pieceND._native.native_decide.ax_1_1,
+ Third.shape._native.native_decide.ax_1_1,
+ Third.testCenter._native.native_decide.ax_1_1,
+ Third.testOutside._native.native_decide.ax_1_1,
+ Third.tipsK._native.native_decide.ax_1_1]
+Maximum OK (1.19s)
+'Series.combined' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Series.checkTiles._native.native_decide.ax_1_1,
+ Series.extendedOK._native.native_decide.ax_1_1,
+ Series.piecePlace._native.native_decide.ax_1_4,
+ Series.safeK._native.native_decide.ax_1_1,
+ Third.assembled._native.native_decide.ax_1_2,
+ Third.boundK._native.native_decide.ax_1_1,
+ Third.hitK._native.native_decide.ax_1_1,
+ Third.holesND._native.native_decide.ax_1_1,
+ Third.mapPieces._native.native_decide.ax_1_1,
+ Third.mapPieces._native.native_decide.ax_1_3,
+ Third.moves._native.native_decide.ax_1_1,
+ Third.noRingOutside._native.native_decide.ax_1_1,
+ Third.pattern_ok._native.native_decide.ax_1_1,
+ Third.pieceND._native.native_decide.ax_1_1,
+ Third.shape._native.native_decide.ax_1_1,
+ Third.testCenter._native.native_decide.ax_1_1,
+ Third.testOutside._native.native_decide.ax_1_1,
+ Third.tipsK._native.native_decide.ax_1_1]
+'Series.gap9216' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Series.allOrders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Series.checkTiles._native.native_decide.ax_1_1,
+ Series.extendedOK._native.native_decide.ax_1_1,
+ Series.piecePlace._native.native_decide.ax_1_4,
+ Series.safeK._native.native_decide.ax_1_1,
+ Third.assembled._native.native_decide.ax_1_2,
+ Third.boundK._native.native_decide.ax_1_1,
+ Third.hitK._native.native_decide.ax_1_1,
+ Third.holesND._native.native_decide.ax_1_1,
+ Third.mapPieces._native.native_decide.ax_1_1,
+ Third.mapPieces._native.native_decide.ax_1_3,
+ Third.moves._native.native_decide.ax_1_1,
+ Third.noRingOutside._native.native_decide.ax_1_1,
+ Third.pattern_ok._native.native_decide.ax_1_1,
+ Third.pieceND._native.native_decide.ax_1_1,
+ Third.shape._native.native_decide.ax_1_1,
+ Third.testCenter._native.native_decide.ax_1_1,
+ Third.testOutside._native.native_decide.ax_1_1,
+ Third.tipsK._native.native_decide.ax_1_1]
+'Series.family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Series.baseOK._native.native_decide.ax_1_1,
+ Series.checkTiles._native.native_decide.ax_1_1,
+ Series.piecePlace._native.native_decide.ax_1_4,
+ Series.safeK._native.native_decide.ax_1_1,
+ Third.assembled._native.native_decide.ax_1_2,
+ Third.boundK._native.native_decide.ax_1_1,
+ Third.hitK._native.native_decide.ax_1_1,
+ Third.holesND._native.native_decide.ax_1_1,
+ Third.mapPieces._native.native_decide.ax_1_1,
+ Third.mapPieces._native.native_decide.ax_1_3,
+ Third.moves._native.native_decide.ax_1_1,
+ Third.noRingOutside._native.native_decide.ax_1_1,
+ Third.pattern_ok._native.native_decide.ax_1_1,
+ Third.pieceND._native.native_decide.ax_1_1,
+ Third.shape._native.native_decide.ax_1_1,
+ Third.testCenter._native.native_decide.ax_1_1,
+ Third.testOutside._native.native_decide.ax_1_1,
+ Third.tipsK._native.native_decide.ax_1_1]
+'Series.linear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Series.checkTiles._native.native_decide.ax_1_1,
+ Series.extendedOK._native.native_decide.ax_1_1,
+ Series.piecePlace._native.native_decide.ax_1_4,
+ Series.safeK._native.native_decide.ax_1_1,
+ Third.assembled._native.native_decide.ax_1_2,
+ Third.boundK._native.native_decide.ax_1_1,
+ Third.hitK._native.native_decide.ax_1_1,
+ Third.holesND._native.native_decide.ax_1_1,
+ Third.mapPieces._native.native_decide.ax_1_1,
+ Third.mapPieces._native.native_decide.ax_1_3,
+ Third.moves._native.native_decide.ax_1_1,
+ Third.noRingOutside._native.native_decide.ax_1_1,
+ Third.pattern_ok._native.native_decide.ax_1_1,
+ Third.pieceND._native.native_decide.ax_1_1,
+ Third.shape._native.native_decide.ax_1_1,
+ Third.testCenter._native.native_decide.ax_1_1,
+ Third.testOutside._native.native_decide.ax_1_1,
+ Third.tipsK._native.native_decide.ax_1_1]
+PASS. Third.beanMahmoodian, 24 native_decide dependencies.
+PASS. Third.conjectureTwoFalse, 24 native_decide dependencies.
+PASS. Count.upper, 0 native_decide dependencies.
+PASS. Series.infiniteSeries, 18 native_decide dependencies.
+PASS. Series.powerTwo, 18 native_decide dependencies.
+PASS. Series.large, 18 native_decide dependencies.
+PASS. Series.small, 18 native_decide dependencies.
+PASS. Series.combined, 18 native_decide dependencies.
+PASS. Series.gap9216, 0 native_decide dependencies.
+PASS. Series.allOrders, 18 native_decide dependencies.
+PASS. Series.family, 18 native_decide dependencies.
+PASS. Series.linear, 18 native_decide dependencies.

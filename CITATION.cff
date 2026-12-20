@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite this dataset when using its proofs or data."
+type: dataset
+title: "Large critical sets in Latin squares with linear deficit"
+authors:
+  - family-names: "Kanamori"
+    given-names: "Soichiro"
+version: "1.0.0"
+abstract: "Construction data and Lean proofs for the linear deficit of maximum Latin square critical sets. The deficit is less than 351N for every N ≥ 2901. Richard Bean reports earlier finite counterexamples to both Bean–Mahmoodian conjectures (https://richardbean.id.au/oeis.html, A063437). This construction violates both bounds for every N ≥ 123201. No priority claim is made. The 38 Lean modules use native_decide for finite construction checks."
+repository-code: "https://github.com/azmjnllb/latin-critical-sets"
+date-released: "2026-12-20"
+doi: "10.5281/zenodo.25450196"
+license:
+  - CC-BY-4.0
+  - MIT

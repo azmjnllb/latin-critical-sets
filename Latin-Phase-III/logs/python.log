@@ -1,0 +1,27 @@
+Running audit.py
+Both central squares and three batch templates match the specified triples
+Central candidate triangles 178
+(0, 0, 1) possible nonempty central edge sets 7
+(0, 1, 0) possible nonempty central edge sets 7
+(1, 0, 0) possible nonempty central edge sets 7
+(1, 1, 1) possible nonempty central edge sets 7
+Unique even allowing unboundedly many groups of each type
+256 distinct local deletion cases: all pair sets identical before and after
+64 residue classes and two binary linear permutations checked
+OK
+Running verify.py
+Local checks passed
+Core decompositions: 121 terminal patterns: 33
+Unique for 4 blocks with core
+Unique for 8 blocks with core
+All 32 external switch tests passed
+Running example.py --test
+All 1024 local coordinate pairs passed. Changed cell counts: [31, 33, 35, 37]
+Running smaller.py
+6539 Latin verified, essential lower bound 42230320 integer conjecture bound 42229750
+Running full.py
+Verified all rows and columns of order 9216
+Verified 55188 blank entries
+Essential clues 84051968 of 84934656 deficit <= 882688
+Conjecture 1 integer bound 84049920
+All checks passed
